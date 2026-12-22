@@ -1,3 +1,5 @@
 #!/bin/bash
 
-apptainer run -e $(dirname $0)/enhsp.sif $@
+# The Docker Hub image only sets CMD (no ENTRYPOINT), so arguments passed to
+# `apptainer run` would replace the command instead of reaching ENHSP.
+apptainer exec -e $(dirname $0)/enhsp.sif /java-runtime/bin/java -jar /enhsp-dist/enhsp.jar "$@"
